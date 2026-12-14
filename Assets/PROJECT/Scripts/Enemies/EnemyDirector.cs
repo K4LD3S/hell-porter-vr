@@ -162,6 +162,9 @@ public class EnemyDirector : MonoBehaviour
         if (gameOverText)
             gameOverText.SetActive(false);
 
+         // Reset difficulty at the beginning of each night
+        AllowOneEnemy();
+
         attackTimer = firstAttackDelay;
         nightRunning = true;
 
@@ -400,4 +403,25 @@ public class EnemyDirector : MonoBehaviour
         if (Application.isPlaying)
             BeginNight();
     }
+    
+    // NIGHT DIFFICULTY PROGRESSION
+
+    public void AllowOneEnemy()
+    {
+        maxSimultaneousEnemies = 1;
+        Debug.Log("[DIFFICULTY] Maximum enemies: 1");
+    }
+
+    public void AllowTwoEnemies()
+    {
+        maxSimultaneousEnemies = 2;
+        Debug.Log("[DIFFICULTY] Maximum enemies: 2");
+    }
+
+    public void AllowThreeEnemies()
+    {
+        maxSimultaneousEnemies = 3;
+        Debug.Log("[DIFFICULTY] Maximum enemies: 3");
+    }
+
 }

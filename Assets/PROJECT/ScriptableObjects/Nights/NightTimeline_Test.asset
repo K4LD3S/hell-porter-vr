@@ -22,3 +22,12 @@ MonoBehaviour:
   - hour: 5
     minute: 0
     eventId: prova_0500
+  - hour: 2
+    minute: 0
+    eventId: enemy_allow_2
+  - hour: 4
+    minute: 0
+    eventId: enemy_allow_3
+  - hour: 6
+    minute: 0
+    eventId: night_victory
