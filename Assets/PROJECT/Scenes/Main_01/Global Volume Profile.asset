@@ -1,0 +1,248 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8987692131241883682
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbc299b7e04d4a798a6dd8a5d6e88bcd, type: 3}
+  m_Name: PSXRetroVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXRetroVolume
+  active: 0
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.35
+  pixelMode:
+    m_OverrideState: 0
+    m_Value: 0
+  pixelScale:
+    m_OverrideState: 0
+    m_Value: 0
+  pixelScalePrecision:
+    m_OverrideState: 1
+    m_Value: 0
+  verticalPixels:
+    m_OverrideState: 0
+    m_Value: 240
+  pixelation:
+    m_OverrideState: 1
+    m_Value: 0.936
+  colorBits:
+    m_OverrideState: 0
+    m_Value: 5
+  colorBitsPrecision:
+    m_OverrideState: 1
+    m_Value: 5
+  quantization:
+    m_OverrideState: 1
+    m_Value: 1
+  dithering:
+    m_OverrideState: 1
+    m_Value: 1
+  ditherPattern:
+    m_OverrideState: 1
+    m_Value: 2
+  ditherScale:
+    m_OverrideState: 1
+    m_Value: 1
+  precisionSchema: 1
+--- !u!114 &-1748656895865299171
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a124a6d367f406ead4821014a6db6e7, type: 3}
+  m_Name: PSXGrainVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXGrainVolume
+  active: 0
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.165
+  size:
+    m_OverrideState: 1
+    m_Value: 0.76
+  speed:
+    m_OverrideState: 0
+    m_Value: 12
+--- !u!114 &-1591908169104284289
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 749c4484fe3e4986a9159231366b56be, type: 3}
+  m_Name: PSXRGBSplitVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXRGBSplitVolume
+  active: 0
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.81
+  mode:
+    m_OverrideState: 0
+    m_Value: 0
+  offset:
+    m_OverrideState: 1
+    m_Value: 2.51
+  angle:
+    m_OverrideState: 1
+    m_Value: 110
+--- !u!114 &-1355729629318365731
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a42a1568f6d45e2a6659890029182dc, type: 3}
+  m_Name: PSXFogVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXFogVolume
+  active: 0
+  intensity:
+    m_OverrideState: 1
+    m_Value: 1
+  fogColor:
+    m_OverrideState: 1
+    m_Value: {r: 0.6037736, g: 0.37619913, b: 0.36169454, a: 1}
+  startDistance:
+    m_OverrideState: 1
+    m_Value: 0
+  endDistance:
+    m_OverrideState: 1
+    m_Value: 30
+  heightInfluence:
+    m_OverrideState: 1
+    m_Value: 0
+  fogHeight:
+    m_OverrideState: 1
+    m_Value: 0
+  heightFalloff:
+    m_OverrideState: 1
+    m_Value: 3
+  dither:
+    m_OverrideState: 0
+    m_Value: 0
+  skyFog:
+    m_OverrideState: 0
+    m_Value: 1
+  horizonMatch:
+    m_OverrideState: 0
+    m_Value: 1
+  depthPreview:
+    m_OverrideState: 0
+    m_Value: 0
+  exponentialBlend:
+    m_OverrideState: 0
+    m_Value: 0
+  exponentialDensity:
+    m_OverrideState: 0
+    m_Value: 3
+  groundDensity:
+    m_OverrideState: 1
+    m_Value: 0.07
+  groundTop:
+    m_OverrideState: 0
+    m_Value: 1.5
+  groundThickness:
+    m_OverrideState: 0
+    m_Value: 2
+  groundColor:
+    m_OverrideState: 1
+    m_Value: {r: 0.4339623, g: 0.27755943, b: 0.24359204, a: 1}
+  noiseStrength:
+    m_OverrideState: 1
+    m_Value: 0.034
+  noiseScale:
+    m_OverrideState: 0
+    m_Value: 0.35
+  noiseSpeed:
+    m_OverrideState: 0
+    m_Value: 0.2
+  localInfluence:
+    m_OverrideState: 0
+    m_Value: 1
+  advancedDistance:
+    m_OverrideState: 0
+    m_Value: 80
+--- !u!114 &-73944465924774000
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d26a7124a104a06892a390daa28d8d9, type: 3}
+  m_Name: PSXVHSVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXVHSVolume
+  active: 0
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.078
+  horizontalJitter:
+    m_OverrideState: 1
+    m_Value: 0.25
+  tracking:
+    m_OverrideState: 0
+    m_Value: 0.2
+  trackingSpeed:
+    m_OverrideState: 0
+    m_Value: 0.35
+  trackingWidth:
+    m_OverrideState: 0
+    m_Value: 0.08
+  chromaBleed:
+    m_OverrideState: 1
+    m_Value: 0.35
+  chromaOffset:
+    m_OverrideState: 0
+    m_Value: 3
+  desaturation:
+    m_OverrideState: 0
+    m_Value: 0.15
+  tapeNoise:
+    m_OverrideState: 0
+    m_Value: 0.2
+  dropouts:
+    m_OverrideState: 0
+    m_Value: 0.08
+  glitch:
+    m_OverrideState: 1
+    m_Value: 0.571
+  signalFlicker:
+    m_OverrideState: 0
+    m_Value: 0.05
+  speed:
+    m_OverrideState: 0
+    m_Value: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+  m_Name: Global Volume Profile
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
+  components:
+  - {fileID: -8987692131241883682}
+  - {fileID: -1591908169104284289}
+  - {fileID: -73944465924774000}
+  - {fileID: -1748656895865299171}
+  - {fileID: -1355729629318365731}

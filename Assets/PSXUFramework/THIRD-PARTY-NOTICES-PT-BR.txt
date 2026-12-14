@@ -1,0 +1,7 @@
+PSX Ultimate Framework 1.0 | Avisos de terceiros (PT-BR)
+
+Unity Editor, Universal Render Pipeline (URP) e Scriptable Render Pipeline Core são dependências externas instaladas separadamente. A filmadora usa Unity UI; TextMesh Pro é opcional. Aplicam-se as licenças dos respectivos pacotes Unity: https://unity.com/legal. A licença do framework não substitui esses termos.
+
+Home Video é uma fonte opcional, não necessária para o funcionamento. Sua licença é CC0 1.0 Universal; veja Documentation/FONT-HOME-VIDEO-CC0.txt. Os binários não acompanham o pacote. Se instalar fontes ou outros recursos de terceiros, respeite seus termos. A licença do framework não restringe os direitos conferidos pelo CC0.
+
+Projeto independente, sem vínculo ou endosso da Sony, PlayStation ou Unity. Marcas de terceiros pertencem aos respectivos titulares.

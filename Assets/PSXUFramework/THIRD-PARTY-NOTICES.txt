@@ -1,0 +1,7 @@
+PSX Ultimate Framework 1.0 | Third-party notices (EN)
+
+Unity Editor, Universal Render Pipeline (URP) and Scriptable Render Pipeline Core are external dependencies installed separately. Unity UI is used by the camcorder; TextMesh Pro is optional. Their respective Unity package licenses apply: https://unity.com/legal. The framework license does not replace those terms.
+
+Home Video is an optional font, not required for operation. Its accompanying license is CC0 1.0 Universal; see Documentation/FONT-HOME-VIDEO-CC0.txt. Font binaries are not included. If you install third-party fonts or other resources, comply with their own terms. CC0 rights are not restricted by the framework license.
+
+Independent project; not affiliated with or endorsed by Sony, PlayStation or Unity. Third-party marks belong to their respective owners.

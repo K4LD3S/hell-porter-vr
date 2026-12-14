@@ -1,0 +1,30 @@
+LICENÇA DE ASSET PSX ULTIMATE FRAMEWORK — VERSÃO 1.0
+Vigência: 2 de dezembro de 2026
+Copyright (c) 2026, titular dos direitos do PSX Ultimate Framework. Todos os direitos reservados.
+
+1. Escopo e aceitação
+Esta licença se aplica aos arquivos do PSX Ultimate Framework (anteriormente PSX Framework) distribuídos pelo titular dos direitos (o Asset), incluindo código-fonte, shaders, ferramentas de Editor e documentação. Não concede direitos sobre materiais de terceiros. Ao utilizar o Asset, você aceita estes termos. Se não concordar, não utilize o Asset.
+
+2. Permissão de uso
+O titular concede licença mundial, gratuita, não exclusiva e sem royalties para utilizar, reproduzir internamente e modificar o Asset em seus próprios projetos pessoais, educacionais e comerciais. Você pode desenvolver projetos para clientes e vender ou distribuir jogos, aplicativos e outros produtos finais que incorporem o Asset, nos termos da seção 3. Não são exigidos royalties, atribuição ou créditos no produto final. Os direitos sobre suas próprias criações originais permanecem inalterados.
+
+3. Distribuição de produtos finais
+Você pode distribuir e comercializar produtos finais com o Asset incorporado na medida necessária ao funcionamento, inclusive shaders compiladas e builds executáveis. O produto final não deve servir como meio de distribuir o Asset como recurso reutilizável de desenvolvimento. Não é permitido fornecer o código-fonte, arquivos avulsos ou pacote editável do Asset aos usuários finais. A possibilidade técnica comum de extrair recursos compilados não torna, por si só, proibida a distribuição de um produto final permitido. Não é necessário incluir esta licença nem créditos no produto final.
+
+4. Colaboração privada e modificações
+Você pode manter backups e utilizar o Asset em repositórios privados e sistemas de build não públicos. Pode compartilhar acesso com funcionários, prestadores de serviço e colaboradores somente na medida necessária ao projeto licenciado, desde que sujeitos a estes termos e com acesso restrito ao projeto. O cliente que receber arquivos editáveis de projeto contendo o Asset deve obtê-lo separadamente de fonte autorizada e aceitar estes termos; exclua os arquivos do Asset da entrega, salvo autorização expressa de transferência pelo titular. Modificações internas são permitidas; sua redistribuição pública não é. Mantenha esta licença e avisos de terceiros aplicáveis junto às cópias internas do Asset; isso não exige créditos no produto final.
+
+5. Restrições
+Salvo as permissões expressas acima ou previstas em lei de caráter obrigatório, é proibido redistribuir, publicar, espelhar, sublicenciar, vender, revender ou fornecer o Asset ou qualquer parte dele, original ou modificado, como produto independente, pacote reutilizável, template, repositório de código-fonte ou parte de outra coleção de assets. É proibido reivindicar a autoria do Asset ou apresentá-lo como criação própria. É permitido compartilhar livremente o link oficial de download. Não são concedidos direitos de marca nem de endosso.
+
+6. Titularidade e direitos de terceiros
+O Asset permanece de titularidade de seu respectivo titular de direitos. Componentes e dependências de terceiros seguem seus próprios termos aplicáveis; esta licença não restringe direitos concedidos independentemente por esses termos. Consulte THIRD-PARTY-NOTICES-PT-BR.txt. Unity e demais marcas pertencem a seus respectivos titulares.
+
+7. Encerramento
+A permissão desta licença permanece válida para o uso regular de cópia obtida licitamente. Em caso de violação material, a permissão se encerra e o usuário deverá interromper o uso e a distribuição não autorizados. O titular poderá autorizar o restabelecimento da licença. Os direitos dos destinatários legítimos de produtos finais distribuídos regularmente não são retirados apenas por violação posterior do desenvolvedor. Direitos legais obrigatórios permanecem preservados.
+
+8. Garantias e responsabilidade
+Na medida permitida pela legislação aplicável, o Asset é fornecido no estado em que se encontra, sem garantias voluntárias nem promessa de futuras atualizações ou suporte. Cabe ao usuário testá-lo em seu projeto. Na medida permitida pela lei, o titular não responde por prejuízos indiretos ou consequenciais decorrentes do uso do Asset. Nada nestes termos exclui garantias, responsabilidades, proteções ao consumidor ou outros direitos legalmente irrenunciáveis.
+
+9. Idioma e legislação aplicável
+Os textos em português brasileiro e inglês expressam os mesmos termos. Em caso de divergência material, prevalece o português brasileiro, na medida permitida pela legislação aplicável. Aplica-se a legislação brasileira, sem prejuízo das proteções e regras de competência obrigatórias aplicáveis ao usuário.

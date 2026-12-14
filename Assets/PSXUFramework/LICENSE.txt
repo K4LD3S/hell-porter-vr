@@ -1,0 +1,30 @@
+PSX ULTIMATE FRAMEWORK ASSET LICENSE — VERSION 1.0
+Effective date: 2 December 2026
+Copyright (c) 2026, the PSX Ultimate Framework rights holder. All rights reserved.
+
+1. Scope and acceptance
+This license applies to the PSX Ultimate Framework (formerly PSX Framework) files distributed by the rights holder (the Asset), including source code, shaders, editor tools and accompanying documentation. It does not grant rights to third-party materials. By using the Asset, you accept these terms. If you do not accept them, do not use the Asset.
+
+2. Permission to use
+The rights holder grants you a worldwide, royalty-free, non-exclusive license to use, reproduce internally and modify the Asset for your own personal, educational and commercial projects. You may develop projects for clients and sell or otherwise distribute completed games, applications and other end products incorporating the Asset under section 3. No royalties, attribution or on-screen credits are required. Rights in your own original work are unaffected.
+
+3. Distribution of end products
+You may distribute and sell completed end products with the Asset embedded as necessary for their operation, including compiled shaders and executable builds. The end product must not be a means of distributing the Asset as a reusable development resource. You may not supply the Asset source, standalone files or editable asset package to end users. Ordinary technical extractability of compiled resources does not by itself prohibit distribution of an otherwise permitted end product. You need not include this license or credit in the finished product.
+
+4. Private collaboration and modifications
+You may keep backups and use the Asset in non-public project repositories and build systems. You may share access with employees, contractors and collaborators solely as needed for a licensed project, provided they are bound by these terms and access is restricted to that project. A client receiving editable project files containing the Asset must obtain the Asset separately from an authorized source and accept these terms; omit Asset files from the handover unless the rights holder has expressly authorized their transfer. Internal modified versions are allowed; public redistribution of them is not. Retain this license and any applicable third-party notices with internal copies of the Asset; this is not a requirement to credit the Asset in an end product.
+
+5. Restrictions
+Except as expressly allowed above or by mandatory law, you may not redistribute, upload, mirror, sublicense, sell, resell or otherwise provide the Asset or any portion of it, whether original or modified, as a standalone product, reusable package, template, source repository or part of another asset collection. You may not claim authorship of the Asset or represent it as your own creation. You may freely share the official download link. No trademark or endorsement rights are granted.
+
+6. Ownership and third-party rights
+The Asset remains the property of its respective rights holder. Any third-party components or dependencies are governed by their own applicable terms; nothing in this license restricts rights independently granted under those terms. See THIRD-PARTY-NOTICES.txt. Unity and other trademarks belong to their respective owners.
+
+7. Termination
+Permission under this license continues for compliant use of a lawfully obtained copy. If you materially breach the license, your permission terminates; you must stop the unauthorized use and distribution. The rights holder may authorize reinstatement. Rights of lawful recipients of compliant end products are not withdrawn solely because of your later breach. Mandatory legal rights are unaffected.
+
+8. Warranty and liability
+To the extent permitted by applicable law, the Asset is provided as is, without voluntary warranties or a promise of future updates or support. You are responsible for testing it for your project. To the extent permitted by law, the rights holder is not liable for indirect or consequential loss arising from use of the Asset. Nothing here excludes mandatory warranties, liabilities, consumer protections or other non-waivable rights.
+
+9. Language and applicable law
+The Brazilian Portuguese and English texts express the same terms. In case of a material discrepancy, the Brazilian Portuguese text prevails to the extent permitted by applicable law. Brazilian law applies, without prejudice to mandatory protections and jurisdiction rules applicable to the user.
