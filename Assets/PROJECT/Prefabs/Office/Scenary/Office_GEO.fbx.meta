@@ -3,7 +3,82 @@ guid: ce862eaf9305be647a2fb58317dba723
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Button
+    second: {fileID: 2100000, guid: 8d1177eb6dc9bdd46876dcb5c74e2353, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: C_Door
+    second: {fileID: 2100000, guid: 5ec758877f3498145b19a8e10e92c538, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ClockScreen
+    second: {fileID: 2100000, guid: b4437cdcf78497b41b7023d28e3b9b43, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fan
+    second: {fileID: 2100000, guid: 07bf744a097fa3540b70aa39ee4f4191, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FanFrame
+    second: {fileID: 2100000, guid: 9bdb88b09efa0e84e97f1bd07e0cc871, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: H_Door
+    second: {fileID: 2100000, guid: e73e8b754218f2743b4fcdd1a1acdb2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: H_DoorFrame
+    second: {fileID: 2100000, guid: 51891a0e947c89b4595e82a2896eda15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material
+    second: {fileID: 2100000, guid: 6a0f869618b40fb4f91520441182b56e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PhoneBody
+    second: {fileID: 2100000, guid: 41f00b7ca934e414d932b7832fa767ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RL_Door
+    second: {fileID: 2100000, guid: 8689557b67196f344ba84dc29d68fe5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ScreenBody
+    second: {fileID: 2100000, guid: 15bfbeb73f66183439ca71a5a1f28bda, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Support
+    second: {fileID: 2100000, guid: 30f8575bf49ea1447805ff50eeedff88, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Table
+    second: {fileID: 2100000, guid: ff17bec19650472439a958a29cca4bc7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Walls
+    second: {fileID: 2100000, guid: bb4b7e567c5f3a34987fd750adfae0c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: clock
+    second: {fileID: 2100000, guid: 505bd66dab906d84eb8c8fb9ed3292ef, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
