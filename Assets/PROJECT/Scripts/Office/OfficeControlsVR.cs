@@ -25,14 +25,49 @@ public class OfficeControlsVR : MonoBehaviour
     [SerializeField] private DoorIndicator leftDoorIndicator;
     [SerializeField] private DoorIndicator rightDoorIndicator;
 
-    // Initial open positions
+    // ========================================
+    // AUDIO - DOORS
+    // ========================================
+
+    [Header("Audio - Door Sources")]
+    [SerializeField] private AudioSource leftDoorAudio;
+    [SerializeField] private AudioSource rightDoorAudio;
+
+    [Header("Audio - Door Clips")]
+    [SerializeField] private AudioClip doorOpenSound;
+    [SerializeField] private AudioClip doorCloseSound;
+
+    // ========================================
+    // AUDIO - BUTTONS
+    // ========================================
+
+    [Header("Audio - Button Sources")]
+    [SerializeField] private AudioSource leftDoorButtonAudio;
+    [SerializeField] private AudioSource rightDoorButtonAudio;
+    [SerializeField] private AudioSource leftLightButtonAudio;
+    [SerializeField] private AudioSource rightLightButtonAudio;
+
+    [Header("Audio - Button Clips")]
+    [SerializeField] private AudioClip buttonClickSound;
+
+    [Header("Audio - Light Clips")]
+    [SerializeField] private AudioClip lightOnSound;
+    [SerializeField] private AudioClip lightOffSound;
+
+    // ========================================
+    // INTERNAL VARIABLES
+    // ========================================
+
     private Vector3 leftOpenPosition;
     private Vector3 rightOpenPosition;
 
-    // Cached indicator states
     private bool indicatorsInitialized;
     private bool lastLeftDoorClosed;
     private bool lastRightDoorClosed;
+
+    // ========================================
+    // INITIALIZATION
+    // ========================================
 
     private void Awake()
     {
@@ -41,7 +76,7 @@ public class OfficeControlsVR : MonoBehaviour
             enemyOffice = FindFirstObjectByType<EnemyOffice>();
         }
 
-        // Save starting positions as OPEN positions
+        // Initial positions are considered OPEN.
         if (leftDoor != null)
         {
             leftOpenPosition = leftDoor.localPosition;
@@ -65,18 +100,18 @@ public class OfficeControlsVR : MonoBehaviour
             return;
         }
 
-        // Default state: doors OPEN
+        // Default state: doors OPEN.
         enemyOffice.SetLeftDoor(false);
         enemyOffice.SetRightDoor(false);
 
-        // Default state: lights OFF
+        // Default state: lights OFF.
         enemyOffice.SetLeftLight(false);
         enemyOffice.SetRightLight(false);
 
-        // Move doors instantly to their open positions
+        // Restore initial door positions.
         UpdateDoorPositions(true);
 
-        // Set indicators to GREEN
+        // Initialize indicators without playing sounds.
         UpdateIndicators(true);
     }
 
@@ -146,39 +181,58 @@ public class OfficeControlsVR : MonoBehaviour
 
     private void UpdateIndicators(bool force)
     {
+        if (enemyOffice == null)
+            return;
+
         bool leftClosed =
             enemyOffice.IsDoorClosed(EnemySide.Left);
 
         bool rightClosed =
             enemyOffice.IsDoorClosed(EnemySide.Right);
 
-        // LEFT INDICATOR
         if (force ||
             !indicatorsInitialized ||
             leftClosed != lastLeftDoorClosed)
         {
             if (leftDoorIndicator != null)
             {
-                leftDoorIndicator.SetDoorState(leftClosed);
+                leftDoorIndicator.SetDoorState(
+                    leftClosed
+                );
             }
 
             lastLeftDoorClosed = leftClosed;
         }
 
-        // RIGHT INDICATOR
         if (force ||
             !indicatorsInitialized ||
             rightClosed != lastRightDoorClosed)
         {
             if (rightDoorIndicator != null)
             {
-                rightDoorIndicator.SetDoorState(rightClosed);
+                rightDoorIndicator.SetDoorState(
+                    rightClosed
+                );
             }
 
             lastRightDoorClosed = rightClosed;
         }
 
         indicatorsInitialized = true;
+    }
+
+    // ========================================
+    // AUDIO SYSTEM
+    // ========================================
+
+    private void PlaySound(
+        AudioSource source,
+        AudioClip clip)
+    {
+        if (source == null || clip == null)
+            return;
+
+        source.PlayOneShot(clip);
     }
 
     // ========================================
@@ -197,6 +251,18 @@ public class OfficeControlsVR : MonoBehaviour
         enemyOffice.SetLeftDoor(closeDoor);
 
         UpdateIndicators(true);
+
+        // Button click.
+        PlaySound(
+            leftDoorButtonAudio,
+            buttonClickSound
+        );
+
+        // Door movement sound.
+        PlaySound(
+            leftDoorAudio,
+            closeDoor ? doorCloseSound : doorOpenSound
+        );
 
         Debug.Log(
             "LEFT DOOR: " +
@@ -221,6 +287,18 @@ public class OfficeControlsVR : MonoBehaviour
 
         UpdateIndicators(true);
 
+        // Button click.
+        PlaySound(
+            rightDoorButtonAudio,
+            buttonClickSound
+        );
+
+        // Door movement sound.
+        PlaySound(
+            rightDoorAudio,
+            closeDoor ? doorCloseSound : doorOpenSound
+        );
+
         Debug.Log(
             "RIGHT DOOR: " +
             (closeDoor ? "CLOSED" : "OPEN")
@@ -242,6 +320,18 @@ public class OfficeControlsVR : MonoBehaviour
 
         enemyOffice.SetLeftLight(turnOn);
 
+        // Button click.
+        PlaySound(
+            leftLightButtonAudio,
+            buttonClickSound
+        );
+
+        // Light switch sound.
+        PlaySound(
+            leftLightButtonAudio,
+            turnOn ? lightOnSound : lightOffSound
+        );
+
         Debug.Log(
             "LEFT LIGHT: " +
             (turnOn ? "ON" : "OFF")
@@ -262,6 +352,18 @@ public class OfficeControlsVR : MonoBehaviour
             !enemyOffice.IsLightOn(EnemySide.Right);
 
         enemyOffice.SetRightLight(turnOn);
+
+        // Button click.
+        PlaySound(
+            rightLightButtonAudio,
+            buttonClickSound
+        );
+
+        // Light switch sound.
+        PlaySound(
+            rightLightButtonAudio,
+            turnOn ? lightOnSound : lightOffSound
+        );
 
         Debug.Log(
             "RIGHT LIGHT: " +
