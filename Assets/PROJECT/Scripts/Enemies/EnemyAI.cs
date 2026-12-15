@@ -50,23 +50,22 @@ public class EnemyAI : MonoBehaviour
     private EnemySide side;
     private Coroutine attackRoutine;
 
-    // APPROACH RESERVATION
-    private bool approachReserved = false;
+    private bool approachReserved;
+    private bool blackoutLocked;
 
-    // ORIGINAL POSITION
     private Transform originalParent;
     private Vector3 originalLocalPosition;
     private Quaternion originalLocalRotation;
 
     public EnemyState State => state;
     public float Rage => rage;
+    public bool IsBlackoutLocked => blackoutLocked;
 
     public event Action<EnemyAI> OnRetreated;
     public event Action<EnemyAI> OnCaught;
 
     private void Awake()
     {
-        // Save the original hierarchy and position.
         originalParent = transform.parent;
         originalLocalPosition = transform.localPosition;
         originalLocalRotation = transform.localRotation;
@@ -77,14 +76,14 @@ public class EnemyAI : MonoBehaviour
         ResetEnemy();
     }
 
-    // ========================================
     // RAGE SYSTEM
-    // ========================================
-
     public void TickRage(
         float batteryPercent,
         float deltaTime)
     {
+        if (blackoutLocked)
+            return;
+
         float batteryPressure =
             1f - Mathf.Clamp01(batteryPercent / 100f);
 
@@ -99,15 +98,16 @@ public class EnemyAI : MonoBehaviour
         );
     }
 
-    // ========================================
-    // START ATTACK
-    // ========================================
-
+    // START NORMAL ATTACK
     public bool StartAttack(
         Transform cameraPoint,
         EnemySide attackSide,
         EnemyOffice targetOffice)
     {
+        // No normal attacks during a blackout.
+        if (blackoutLocked)
+            return false;
+
         if (state != EnemyState.Idle)
             return false;
 
@@ -129,50 +129,40 @@ public class EnemyAI : MonoBehaviour
         return true;
     }
 
-    // ========================================
-    // STATE MACHINE
-    // ========================================
-
-    private IEnumerator AttackCycle(
-        Transform cameraPoint)
+    // NORMAL ATTACK CYCLE
+    private IEnumerator AttackCycle(Transform cameraPoint)
     {
-        // STATE 1: ON CAMERA
         state = EnemyState.OnCamera;
 
         MoveTo(cameraPoint);
         ShowVisual(true);
 
-        if (hitbox)
+        if (hitbox != null)
             hitbox.enabled = false;
 
         yield return new WaitForSeconds(
             Duration(cameraSlow, cameraFast)
         );
 
-        // Wait until this side is available.
+        // Wait until the corridor is available.
         while (!office.TryReserveApproach(side, this))
         {
             state = EnemyState.OnCamera;
             ShowVisual(true);
-
             yield return null;
         }
 
         approachReserved = true;
 
-        // STATE 2: PEEKING
+        // PEEKING
         state = EnemyState.Peeking;
-
         MoveTo(office.PeekPoint(side));
-
         ShowVisual(office.IsLightOn(side));
 
-        float timeLeft =
-            Duration(peekSlow, peekFast);
+        float timeLeft = Duration(peekSlow, peekFast);
 
         while (timeLeft > 0f)
         {
-            // Door closed: retreat immediately.
             if (office.IsDoorClosed(side))
             {
                 Retreat();
@@ -182,17 +172,15 @@ public class EnemyAI : MonoBehaviour
             ShowVisual(office.IsLightOn(side));
 
             timeLeft -= Time.deltaTime;
-
             yield return null;
         }
 
-        // STATE 3: AT DOOR
+        // AT DOOR
         state = EnemyState.AtDoor;
-
         MoveTo(office.DoorPoint(side));
         ShowVisual(true);
 
-        if (hitbox)
+        if (hitbox != null)
             hitbox.enabled = true;
 
         timeLeft = Duration(doorSlow, doorFast);
@@ -204,22 +192,13 @@ public class EnemyAI : MonoBehaviour
             yield return null;
         }
 
-        // STATE 4: JUMPSCARE REQUEST
         if (state == EnemyState.AtDoor)
-        {
             TriggerJumpscare();
-        }
 
         attackRoutine = null;
     }
 
-    // ========================================
-    // DURATION DEPENDS ON RAGE
-    // ========================================
-
-    private float Duration(
-        float slow,
-        float fast)
+    private float Duration(float slow, float fast)
     {
         return Mathf.Lerp(
             slow,
@@ -227,10 +206,6 @@ public class EnemyAI : MonoBehaviour
             rage / 100f
         );
     }
-
-    // ========================================
-    // POSITION
-    // ========================================
 
     private void MoveTo(Transform point)
     {
@@ -243,34 +218,19 @@ public class EnemyAI : MonoBehaviour
         );
     }
 
-    // NEW: Restore initial position.
     private void RestoreOriginalPosition()
     {
-        // Restore original parent.
         transform.SetParent(originalParent, false);
 
-        // Restore original local position.
-        transform.localPosition =
-            originalLocalPosition;
-
-        // Restore original local rotation.
-        transform.localRotation =
-            originalLocalRotation;
+        transform.localPosition = originalLocalPosition;
+        transform.localRotation = originalLocalRotation;
     }
-
-    // ========================================
-    // VISIBILITY
-    // ========================================
 
     private void ShowVisual(bool visible)
     {
         if (visualRoot != null)
             visualRoot.SetActive(visible);
     }
-
-    // ========================================
-    // RELEASE APPROACH
-    // ========================================
 
     private void ReleaseApproach()
     {
@@ -283,12 +243,8 @@ public class EnemyAI : MonoBehaviour
         approachReserved = false;
     }
 
-    // ========================================
-    // JUMPSCARE VISUAL
-    // ========================================
-
-    public void ShowJumpscare(
-        Transform jumpscarePoint)
+    // DISPLAY JUMPSCARE IN FRONT OF VR PLAYER
+    public void ShowJumpscare(Transform jumpscarePoint)
     {
         if (state != EnemyState.Jumpscare)
             return;
@@ -302,73 +258,51 @@ public class EnemyAI : MonoBehaviour
         }
 
         transform.SetParent(jumpscarePoint, false);
-
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
 
         ShowVisual(true);
 
-        if (hitbox)
+        if (hitbox != null)
             hitbox.enabled = false;
     }
-
-    // ========================================
-    // JUMPSCARE REQUEST
-    // ========================================
 
     private void TriggerJumpscare()
     {
         state = EnemyState.Jumpscare;
 
-        if (hitbox)
+        if (hitbox != null)
             hitbox.enabled = false;
 
         ShowVisual(true);
-
         ReleaseApproach();
 
         Debug.Log(name + " JUMPSCARE!");
 
+        // EnemyDirector handles the winner and Game Over.
         OnCaught?.Invoke(this);
     }
 
-    // ========================================
-    // RETREAT - CORRECTED
-    // ========================================
-
+    // RETREAT
     private void Retreat()
     {
-        // Release the reserved side.
         ReleaseApproach();
 
-        // Return to IDLE.
         state = EnemyState.Idle;
-
-        // Hide enemy.
         ShowVisual(false);
 
-        // Disable collision.
-        if (hitbox)
+        if (hitbox != null)
             hitbox.enabled = false;
 
-        // NEW: Physically move back to start.
         RestoreOriginalPosition();
-
-        // Attack cycle has finished.
         attackRoutine = null;
 
-        Debug.Log(
-            name + " returned to its original position."
-        );
+        Debug.Log(name + " retreated.");
 
-        // Notify EnemyDirector.
         OnRetreated?.Invoke(this);
     }
 
-    // ========================================
-    // THROWABLE OBJECT DEFENSE
-    // ========================================
-
+    // THROWABLE DEFENSE
     private void OnCollisionEnter(Collision collision)
     {
         if (state != EnemyState.AtDoor)
@@ -386,9 +320,7 @@ public class EnemyAI : MonoBehaviour
             minHitSpeed)
             return;
 
-        Debug.Log(
-            name + " stopped by throwable!"
-        );
+        Debug.Log(name + " stopped by throwable!");
 
         if (attackRoutine != null)
         {
@@ -399,10 +331,37 @@ public class EnemyAI : MonoBehaviour
         Retreat();
     }
 
-    // ========================================
-    // RESET
-    // ========================================
+    // NEW: POWER OUTAGE
+    public void EnterBlackout()
+    {
+        // Stop any attack currently in progress.
+        ResetEnemy();
 
+        // Block normal attacks until the next night.
+        blackoutLocked = true;
+
+        Debug.Log(name + " waiting during blackout.");
+    }
+
+    // NEW: FORCED BLACKOUT JUMPSCARE
+    public void TriggerBlackoutJumpscare()
+    {
+        if (!blackoutLocked)
+        {
+            Debug.LogWarning(
+                name + ": Enemy was not prepared for blackout."
+            );
+            return;
+        }
+
+        if (state == EnemyState.Jumpscare)
+            return;
+
+        // Reuse the normal jumpscare event.
+        TriggerJumpscare();
+    }
+
+    // RESET FOR NEW NIGHT
     public void ResetEnemy()
     {
         if (attackRoutine != null)
@@ -412,22 +371,17 @@ public class EnemyAI : MonoBehaviour
         }
 
         ReleaseApproach();
-
-        // Reuse the same restore function.
         RestoreOriginalPosition();
 
         rage = initialRage;
         state = EnemyState.Idle;
+        blackoutLocked = false;
 
         ShowVisual(false);
 
-        if (hitbox)
+        if (hitbox != null)
             hitbox.enabled = false;
     }
-
-    // ========================================
-    // DEBUG TOOLS
-    // ========================================
 
     [ContextMenu("Test/Force Jumpscare")]
     private void TestForceJumpscare()

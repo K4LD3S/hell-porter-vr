@@ -592,6 +592,65 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6349776279190567063, guid: ce862eaf9305be647a2fb58317dba723, type: 3}
+--- !u!1 &165147557
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 165147558}
+  - component: {fileID: 165147559}
+  m_Layer: 0
+  m_Name: PowerOutage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &165147558
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165147557}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1294166691}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &165147559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165147557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24433a7f2a0fb9743b5e70b83e79a67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerOutageSequence
+  battery: {fileID: 228268212}
+  office: {fileID: 1359083549}
+  allEnemies:
+  - {fileID: 1519700994}
+  - {fileID: 134918544}
+  - {fileID: 1003264706}
+  blackoutEnemy: {fileID: 1519700994}
+  buttonInteractables:
+  - {fileID: 1683758099}
+  - {fileID: 1676082113}
+  - {fileID: 189680720}
+  - {fileID: 1782301612}
+  blackoutDelay: 4
+  blackoutSound: {fileID: 0}
+  blackoutActive: 0
 --- !u!64 &167612646
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2332,7 +2391,7 @@ Transform:
   m_GameObject: {fileID: 704134621}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 2.521, y: -0.4, z: 5.23}
+  m_LocalPosition: {x: 2.439, y: -0.4, z: 4.935}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2791,7 +2850,7 @@ Transform:
   m_GameObject: {fileID: 860344121}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.243, y: -0.01, z: 26.164}
+  m_LocalPosition: {x: -0.243, y: -0.01, z: 26.741}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3300,7 +3359,7 @@ Transform:
   m_GameObject: {fileID: 930572379}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.243, y: -0.01, z: 19.385}
+  m_LocalPosition: {x: -0.243, y: -0.01, z: 18.76}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4786,6 +4845,7 @@ Transform:
   - {fileID: 1519700992}
   - {fileID: 134918542}
   - {fileID: 1003264704}
+  - {fileID: 165147558}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1358925210
