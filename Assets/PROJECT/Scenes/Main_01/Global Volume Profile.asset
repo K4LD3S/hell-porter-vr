@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc299b7e04d4a798a6dd8a5d6e88bcd, type: 3}
   m_Name: PSXRetroVolume
   m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXRetroVolume
-  active: 1
+  active: 0
   intensity:
     m_OverrideState: 1
     m_Value: 0.35
@@ -62,7 +62,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a124a6d367f406ead4821014a6db6e7, type: 3}
   m_Name: PSXGrainVolume
   m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXGrainVolume
-  active: 1
+  active: 0
   intensity:
     m_OverrideState: 1
     m_Value: 0.165
@@ -84,7 +84,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 749c4484fe3e4986a9159231366b56be, type: 3}
   m_Name: PSXRGBSplitVolume
   m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXRGBSplitVolume
-  active: 1
+  active: 0
   intensity:
     m_OverrideState: 1
     m_Value: 0.81
@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a42a1568f6d45e2a6659890029182dc, type: 3}
   m_Name: PSXFogVolume
   m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXFogVolume
-  active: 1
+  active: 0
   intensity:
     m_OverrideState: 1
     m_Value: 1
@@ -188,7 +188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d26a7124a104a06892a390daa28d8d9, type: 3}
   m_Name: PSXVHSVolume
   m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXVHSVolume
-  active: 1
+  active: 0
   intensity:
     m_OverrideState: 1
     m_Value: 0.078
