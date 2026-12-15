@@ -42,6 +42,7 @@ public class EnemyAI : MonoBehaviour
 
     [Header("Debug")]
     [SerializeField] private EnemyState state;
+
     [SerializeField, Range(0, 100)]
     private float rage;
 
@@ -65,6 +66,7 @@ public class EnemyAI : MonoBehaviour
 
     private void Awake()
     {
+        // Save the original hierarchy and position.
         originalParent = transform.parent;
         originalLocalPosition = transform.localPosition;
         originalLocalRotation = transform.localRotation;
@@ -75,7 +77,10 @@ public class EnemyAI : MonoBehaviour
         ResetEnemy();
     }
 
+    // ========================================
     // RAGE SYSTEM
+    // ========================================
+
     public void TickRage(
         float batteryPercent,
         float deltaTime)
@@ -94,7 +99,10 @@ public class EnemyAI : MonoBehaviour
         );
     }
 
+    // ========================================
     // START ATTACK
+    // ========================================
+
     public bool StartAttack(
         Transform cameraPoint,
         EnemySide attackSide,
@@ -121,7 +129,10 @@ public class EnemyAI : MonoBehaviour
         return true;
     }
 
+    // ========================================
     // STATE MACHINE
+    // ========================================
+
     private IEnumerator AttackCycle(
         Transform cameraPoint)
     {
@@ -138,8 +149,7 @@ public class EnemyAI : MonoBehaviour
             Duration(cameraSlow, cameraFast)
         );
 
-        // WAIT UNTIL APPROACH IS AVAILABLE
-        // The enemy stays on camera while waiting.
+        // Wait until this side is available.
         while (!office.TryReserveApproach(side, this))
         {
             state = EnemyState.OnCamera;
@@ -148,7 +158,6 @@ public class EnemyAI : MonoBehaviour
             yield return null;
         }
 
-        // This enemy now owns the approach.
         approachReserved = true;
 
         // STATE 2: PEEKING
@@ -156,21 +165,20 @@ public class EnemyAI : MonoBehaviour
 
         MoveTo(office.PeekPoint(side));
 
-        // Initial visibility depends on the light.
         ShowVisual(office.IsLightOn(side));
 
-        float timeLeft = Duration(peekSlow, peekFast);
+        float timeLeft =
+            Duration(peekSlow, peekFast);
 
         while (timeLeft > 0f)
         {
-            // Door closed in time.
+            // Door closed: retreat immediately.
             if (office.IsDoorClosed(side))
             {
                 Retreat();
                 yield break;
             }
 
-            // Only visible when the light is ON.
             ShowVisual(office.IsLightOn(side));
 
             timeLeft -= Time.deltaTime;
@@ -187,7 +195,6 @@ public class EnemyAI : MonoBehaviour
         if (hitbox)
             hitbox.enabled = true;
 
-        // Keep the approach reserved.
         timeLeft = Duration(doorSlow, doorFast);
 
         while (timeLeft > 0f &&
@@ -206,7 +213,10 @@ public class EnemyAI : MonoBehaviour
         attackRoutine = null;
     }
 
+    // ========================================
     // DURATION DEPENDS ON RAGE
+    // ========================================
+
     private float Duration(
         float slow,
         float fast)
@@ -218,7 +228,10 @@ public class EnemyAI : MonoBehaviour
         );
     }
 
+    // ========================================
     // POSITION
+    // ========================================
+
     private void MoveTo(Transform point)
     {
         if (point == null)
@@ -230,14 +243,35 @@ public class EnemyAI : MonoBehaviour
         );
     }
 
+    // NEW: Restore initial position.
+    private void RestoreOriginalPosition()
+    {
+        // Restore original parent.
+        transform.SetParent(originalParent, false);
+
+        // Restore original local position.
+        transform.localPosition =
+            originalLocalPosition;
+
+        // Restore original local rotation.
+        transform.localRotation =
+            originalLocalRotation;
+    }
+
+    // ========================================
     // VISIBILITY
+    // ========================================
+
     private void ShowVisual(bool visible)
     {
         if (visualRoot != null)
             visualRoot.SetActive(visible);
     }
 
+    // ========================================
     // RELEASE APPROACH
+    // ========================================
+
     private void ReleaseApproach()
     {
         if (!approachReserved)
@@ -249,8 +283,10 @@ public class EnemyAI : MonoBehaviour
         approachReserved = false;
     }
 
+    // ========================================
     // JUMPSCARE VISUAL
-    // Called only for the winning enemy.
+    // ========================================
+
     public void ShowJumpscare(
         Transform jumpscarePoint)
     {
@@ -262,11 +298,9 @@ public class EnemyAI : MonoBehaviour
             Debug.LogWarning(
                 name + ": Missing JumpscarePoint!"
             );
-
             return;
         }
 
-        // Place the enemy in front of the VR player.
         transform.SetParent(jumpscarePoint, false);
 
         transform.localPosition = Vector3.zero;
@@ -278,7 +312,10 @@ public class EnemyAI : MonoBehaviour
             hitbox.enabled = false;
     }
 
+    // ========================================
     // JUMPSCARE REQUEST
+    // ========================================
+
     private void TriggerJumpscare()
     {
         state = EnemyState.Jumpscare;
@@ -288,34 +325,50 @@ public class EnemyAI : MonoBehaviour
 
         ShowVisual(true);
 
-        // Enemy no longer occupies the approach.
         ReleaseApproach();
 
         Debug.Log(name + " JUMPSCARE!");
 
-        // EnemyDirector decides the winner.
         OnCaught?.Invoke(this);
     }
 
-    // RETREAT
+    // ========================================
+    // RETREAT - CORRECTED
+    // ========================================
+
     private void Retreat()
     {
-        // Free the side for another enemy.
+        // Release the reserved side.
         ReleaseApproach();
 
+        // Return to IDLE.
         state = EnemyState.Idle;
 
+        // Hide enemy.
         ShowVisual(false);
 
+        // Disable collision.
         if (hitbox)
             hitbox.enabled = false;
 
+        // NEW: Physically move back to start.
+        RestoreOriginalPosition();
+
+        // Attack cycle has finished.
         attackRoutine = null;
 
+        Debug.Log(
+            name + " returned to its original position."
+        );
+
+        // Notify EnemyDirector.
         OnRetreated?.Invoke(this);
     }
 
+    // ========================================
     // THROWABLE OBJECT DEFENSE
+    // ========================================
+
     private void OnCollisionEnter(Collision collision)
     {
         if (state != EnemyState.AtDoor)
@@ -346,7 +399,10 @@ public class EnemyAI : MonoBehaviour
         Retreat();
     }
 
+    // ========================================
     // RESET
+    // ========================================
+
     public void ResetEnemy()
     {
         if (attackRoutine != null)
@@ -355,17 +411,10 @@ public class EnemyAI : MonoBehaviour
             attackRoutine = null;
         }
 
-        // Release occupied approach.
         ReleaseApproach();
 
-        // Restore original hierarchy.
-        transform.SetParent(originalParent, false);
-
-        transform.localPosition =
-            originalLocalPosition;
-
-        transform.localRotation =
-            originalLocalRotation;
+        // Reuse the same restore function.
+        RestoreOriginalPosition();
 
         rage = initialRage;
         state = EnemyState.Idle;
@@ -376,7 +425,10 @@ public class EnemyAI : MonoBehaviour
             hitbox.enabled = false;
     }
 
+    // ========================================
     // DEBUG TOOLS
+    // ========================================
+
     [ContextMenu("Test/Force Jumpscare")]
     private void TestForceJumpscare()
     {
