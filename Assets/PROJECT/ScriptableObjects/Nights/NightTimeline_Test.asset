@@ -22,7 +22,7 @@ MonoBehaviour:
   - hour: 5
     minute: 0
     eventId: prova_0500
-  - hour: 2
+  - hour: 3
     minute: 0
     eventId: enemy_allow_2
   - hour: 4
