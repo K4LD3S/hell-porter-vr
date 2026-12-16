@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,9 +20,7 @@ public class EnemyDirector : MonoBehaviour
     [SerializeField] private CameraSpawn[] cameraPoints;
 
     [Header("Attack Settings")]
-    [SerializeField, Range(1, 3)]
-    private int maxSimultaneousEnemies = 2;
-
+    [SerializeField, Range(1, 3)] private int maxSimultaneousEnemies = 1;
     [SerializeField] private float firstAttackDelay = 12f;
     [SerializeField] private float slowInterval = 20f;
     [SerializeField] private float fastInterval = 7f;
@@ -40,27 +37,18 @@ public class EnemyDirector : MonoBehaviour
     [Header("Testing")]
     [SerializeField] private bool autoStartForTesting = true;
 
-    private readonly HashSet<EnemyAI> activeEnemies = new();
-    private readonly Dictionary<EnemyAI, int> enemyCameras = new();
-    private readonly HashSet<int> reservedCameras = new();
+    private readonly HashSet<EnemyAI> activeEnemies = new HashSet<EnemyAI>();
+    private readonly Dictionary<EnemyAI, int> enemyCameras = new Dictionary<EnemyAI, int>();
+    private readonly HashSet<int> reservedCameras = new HashSet<int>();
 
     private float attackTimer;
     private bool nightRunning;
     private bool jumpscareTriggered;
-    private bool pausedByGameOver = false;
-
+    private bool pausedByGameOver;
     private Coroutine gameOverRoutine;
 
     public EnemyAI JumpscareEnemy { get; private set; }
-
-    public bool IsNightRunning =>
-    nightRunning && !jumpscareTriggered;
-
     public event Action<EnemyAI> OnJumpscareStarted;
-
-    // ========================================
-    // ENEMY EVENTS
-    // ========================================
 
     private void OnEnable()
     {
@@ -69,8 +57,7 @@ public class EnemyDirector : MonoBehaviour
 
         foreach (EnemyAI enemy in enemies)
         {
-            if (!enemy) continue;
-
+            if (enemy == null) continue;
             enemy.OnRetreated += HandleRetreat;
             enemy.OnCaught += HandleCaught;
         }
@@ -82,8 +69,7 @@ public class EnemyDirector : MonoBehaviour
         {
             foreach (EnemyAI enemy in enemies)
             {
-                if (!enemy) continue;
-
+                if (enemy == null) continue;
                 enemy.OnRetreated -= HandleRetreat;
                 enemy.OnCaught -= HandleCaught;
             }
@@ -100,53 +86,39 @@ public class EnemyDirector : MonoBehaviour
 
     private void Start()
     {
-        if (gameOverText)
+        if (gameOverText != null)
             gameOverText.SetActive(false);
 
         if (autoStartForTesting)
             BeginNight();
     }
 
-    // ========================================
-    // UPDATE
-    // ========================================
-
     private void Update()
     {
         if (!nightRunning || jumpscareTriggered)
             return;
 
-        // Battery blackout is managed separately.
         if (battery != null && battery.IsEmpty)
             return;
 
-        float batteryLevel = battery
-            ? battery.CurrentBattery
-            : 100f;
+        float batteryLevel = battery != null ? battery.CurrentBattery : 100f;
 
-        foreach (EnemyAI enemy in enemies)
+        if (enemies != null)
         {
-            if (enemy)
+            foreach (EnemyAI enemy in enemies)
             {
-                enemy.TickRage(
-                    batteryLevel,
-                    Time.deltaTime
-                );
+                if (enemy != null)
+                    enemy.TickRage(batteryLevel, Time.deltaTime);
             }
         }
 
         attackTimer -= Time.deltaTime;
-
         if (attackTimer <= 0f)
         {
             TryStartAttack();
             attackTimer = CalculateInterval();
         }
     }
-
-    // ========================================
-    // START NIGHT
-    // ========================================
 
     public void BeginNight()
     {
@@ -158,13 +130,13 @@ public class EnemyDirector : MonoBehaviour
             gameOverRoutine = null;
         }
 
-        foreach (EnemyAI enemy in enemies)
+        if (enemies != null)
         {
-            if (enemy)
-                enemy.ResetEnemy();
+            foreach (EnemyAI enemy in enemies)
+                if (enemy != null) enemy.ResetEnemy();
         }
 
-        if (office)
+        if (office != null)
             office.ResetOffice();
 
         activeEnemies.Clear();
@@ -174,21 +146,14 @@ public class EnemyDirector : MonoBehaviour
         JumpscareEnemy = null;
         jumpscareTriggered = false;
 
-        if (gameOverText)
+        if (gameOverText != null)
             gameOverText.SetActive(false);
 
-        // First three hours: only one enemy.
         AllowOneEnemy();
-
         attackTimer = firstAttackDelay;
         nightRunning = true;
-
         Debug.Log("ENEMY NIGHT STARTED");
     }
-
-    // ========================================
-    // END NIGHT
-    // ========================================
 
     public void EndNight()
     {
@@ -200,10 +165,10 @@ public class EnemyDirector : MonoBehaviour
             gameOverRoutine = null;
         }
 
-        foreach (EnemyAI enemy in enemies)
+        if (enemies != null)
         {
-            if (enemy)
-                enemy.ResetEnemy();
+            foreach (EnemyAI enemy in enemies)
+                if (enemy != null) enemy.ResetEnemy();
         }
 
         activeEnemies.Clear();
@@ -211,83 +176,31 @@ public class EnemyDirector : MonoBehaviour
         reservedCameras.Clear();
     }
 
-    // ========================================
-    // CHECK IF A SIDE IS OCCUPIED
-    // ========================================
-
-    private bool IsSideOccupied(EnemySide side)
-    {
-        foreach (KeyValuePair<EnemyAI, int> entry
-                 in enemyCameras)
-        {
-            int cameraIndex = entry.Value;
-
-            if (cameraIndex < 0 ||
-                cameraIndex >= cameraPoints.Length)
-                continue;
-
-            CameraSpawn spawn = cameraPoints[cameraIndex];
-
-            if (spawn != null && spawn.side == side)
-                return true;
-        }
-
-        return false;
-    }
-
-    // ========================================
-    // RANDOM ENEMY ATTACK
-    // ========================================
 
     private void TryStartAttack()
     {
-        if (battery != null && battery.IsEmpty)
+        if ((battery != null && battery.IsEmpty) ||
+            office == null || enemies == null || cameraPoints == null ||
+            activeEnemies.Count >= maxSimultaneousEnemies)
             return;
 
-        if (!office ||
-            enemies == null ||
-            cameraPoints == null)
-            return;
-
-        if (activeEnemies.Count >= maxSimultaneousEnemies)
-            return;
-
-        // Find an enemy that is available.
-        List<EnemyAI> availableEnemies = new();
-
+        List<EnemyAI> availableEnemies = new List<EnemyAI>();
         foreach (EnemyAI enemy in enemies)
         {
-            if (enemy &&
-                enemy.State == EnemyState.Idle &&
-                !enemy.IsBlackoutLocked)
-            {
+            if (enemy != null && enemy.State == EnemyState.Idle && !enemy.IsBlackoutLocked)
                 availableEnemies.Add(enemy);
-            }
         }
 
         if (availableEnemies.Count == 0)
             return;
 
-        // Find cameras on unoccupied sides.
-        List<int> availableCameras = new();
-
+        List<int> availableCameras = new List<int>();
         for (int i = 0; i < cameraPoints.Length; i++)
         {
-            if (cameraPoints[i] == null ||
-                cameraPoints[i].point == null)
+            if (cameraPoints[i] == null || cameraPoints[i].point == null)
                 continue;
 
             if (reservedCameras.Contains(i))
-                continue;
-
-            EnemySide cameraSide =
-                cameraPoints[i].side;
-
-            // NEW:
-            // If another enemy is already
-            // attacking from this side,
-            // do not select this camera.
-            if (IsSideOccupied(cameraSide))
                 continue;
 
             availableCameras.Add(i);
@@ -296,94 +209,48 @@ public class EnemyDirector : MonoBehaviour
         if (availableCameras.Count == 0)
             return;
 
-        // Select a random enemy.
-        EnemyAI selectedEnemy = availableEnemies[
-            UnityEngine.Random.Range(
-                0,
-                availableEnemies.Count
-            )
-        ];
-
-        // Select a random available camera.
-        int cameraIndex = availableCameras[
-            UnityEngine.Random.Range(
-                0,
-                availableCameras.Count
-            )
-        ];
-
+        EnemyAI selectedEnemy = availableEnemies[UnityEngine.Random.Range(0, availableEnemies.Count)];
+        int cameraIndex = availableCameras[UnityEngine.Random.Range(0, availableCameras.Count)];
         CameraSpawn spawn = cameraPoints[cameraIndex];
 
-        bool started = selectedEnemy.StartAttack(
-            spawn.point,
-            spawn.side,
-            office
-        );
-
-        if (!started)
+        if (!selectedEnemy.StartAttack(spawn.point, spawn.side, office))
             return;
 
         activeEnemies.Add(selectedEnemy);
         enemyCameras[selectedEnemy] = cameraIndex;
         reservedCameras.Add(cameraIndex);
 
-        Debug.Log(
-            selectedEnemy.name +
-            " started attacking from " +
-            spawn.point.name +
-            " | SIDE: " +
-            spawn.side
-        );
+        Debug.Log(selectedEnemy.name + " started attacking from " + spawn.point.name +
+                  " | SIDE: " + spawn.side);
     }
-
-    // ========================================
-    // ATTACK FREQUENCY
-    // ========================================
 
     private float CalculateInterval()
     {
         float totalRage = 0f;
         int count = 0;
 
-        foreach (EnemyAI enemy in enemies)
+        if (enemies != null)
         {
-            if (!enemy)
-                continue;
-
-            totalRage += enemy.Rage;
-            count++;
+            foreach (EnemyAI enemy in enemies)
+            {
+                if (enemy == null) continue;
+                totalRage += enemy.Rage;
+                count++;
+            }
         }
 
-        float averageRage = count > 0
-            ? totalRage / count
-            : 0f;
+        float averageRage = count > 0 ? totalRage / count : 0f;
+        float interval = Mathf.Lerp(slowInterval, fastInterval, averageRage / 100f);
 
-        float interval = Mathf.Lerp(
-            slowInterval,
-            fastInterval,
-            averageRage / 100f
-        );
-
-        return Mathf.Max(
-            0.5f,
-            interval * UnityEngine.Random.Range(
-                0.85f,
-                1.15f
-            )
-        );
+        return Mathf.Max(0.5f, interval * UnityEngine.Random.Range(0.85f, 1.15f));
     }
-
-    // ========================================
-    // ENEMY RETREAT
-    // ========================================
 
     private void HandleRetreat(EnemyAI enemy)
     {
         activeEnemies.Remove(enemy);
 
-        if (enemyCameras.TryGetValue(
-            enemy,
-            out int index))
+        int index;
+        if (enemyCameras.TryGetValue(enemy, out index))
         {
             reservedCameras.Remove(index);
             enemyCameras.Remove(enemy);
@@ -392,94 +259,65 @@ public class EnemyDirector : MonoBehaviour
         Debug.Log(enemy.name + " retreated.");
     }
 
-    // ========================================
-    // JUMPSCARE
-    // ========================================
-
     private void HandleCaught(EnemyAI enemy)
     {
         if (enemy == null || jumpscareTriggered)
             return;
 
-        bool batteryEmpty =
-            battery != null && battery.IsEmpty;
+        bool batteryEmpty = battery != null && battery.IsEmpty;
 
         if (batteryEmpty)
         {
-            // Only a blackout-prepared enemy
-            // can trigger Game Over.
             if (!enemy.IsBlackoutLocked)
                 return;
         }
         else
         {
-            if (!nightRunning)
-                return;
-
-            if (!activeEnemies.Contains(enemy))
+            if (!nightRunning || !activeEnemies.Contains(enemy))
                 return;
         }
 
         jumpscareTriggered = true;
         nightRunning = false;
-
         JumpscareEnemy = enemy;
 
-        Debug.Log(
-            "JUMPSCARE WINNER: " + enemy.name
-        );
+        Debug.Log("JUMPSCARE WINNER: " + enemy.name);
 
-        // Hide other enemies.
-        foreach (EnemyAI other in enemies)
+        if (enemies != null)
         {
-            if (other != null && other != enemy)
-                other.ResetEnemy();
+            foreach (EnemyAI other in enemies)
+            {
+                if (other != null && other != enemy)
+                    other.ResetEnemy();
+            }
         }
 
         activeEnemies.Clear();
         enemyCameras.Clear();
         reservedCameras.Clear();
 
-        // Show winning enemy in front of VR camera.
         enemy.ShowJumpscare(jumpscarePoint);
-
-        // Events for sound and animation.
         OnJumpscareStarted?.Invoke(enemy);
         onJumpscare?.Invoke();
 
-        gameOverRoutine = StartCoroutine(
-            GameOverSequence()
-        );
+        gameOverRoutine = StartCoroutine(GameOverSequence());
     }
-
-    // ========================================
-    // GAME OVER
-    // ========================================
 
     private IEnumerator GameOverSequence()
     {
-        yield return new WaitForSecondsRealtime(
-            Mathf.Max(0f, gameOverDelay)
-        );
+        yield return new WaitForSecondsRealtime(Mathf.Max(0f, gameOverDelay));
 
         if (gameOverText != null)
             gameOverText.SetActive(true);
 
         Debug.Log("GAME OVER");
-
         onGameOver?.Invoke();
 
         pausedByGameOver = true;
         Time.timeScale = 0f;
-
         Debug.Log("GAME PAUSED");
-
         gameOverRoutine = null;
     }
-
-    // ========================================
-    // RESUME GAME
-    // ========================================
 
     private void ResumeGame()
     {
@@ -487,24 +325,15 @@ public class EnemyDirector : MonoBehaviour
         {
             Time.timeScale = 1f;
             pausedByGameOver = false;
-
             Debug.Log("GAME RESUMED");
         }
     }
 
-    // ========================================
-    // TESTING
-    // ========================================
-
     [ContextMenu("Test/Force Random Attack")]
     private void TestAttack()
     {
-        if (Application.isPlaying &&
-            nightRunning &&
-            !jumpscareTriggered)
-        {
+        if (Application.isPlaying && nightRunning && !jumpscareTriggered)
             TryStartAttack();
-        }
     }
 
     [ContextMenu("Test/Restart Night")]
@@ -514,36 +343,21 @@ public class EnemyDirector : MonoBehaviour
             BeginNight();
     }
 
-    // ========================================
-    // DIFFICULTY PROGRESSION
-    // ========================================
-
     public void AllowOneEnemy()
     {
         maxSimultaneousEnemies = 1;
-
-        Debug.Log(
-            "[DIFFICULTY] Maximum enemies: 1"
-        );
+        Debug.Log("[DIFFICULTY] Maximum enemies: 1");
     }
 
     public void AllowTwoEnemies()
     {
         maxSimultaneousEnemies = 2;
-
-        Debug.Log(
-            "[DIFFICULTY] Maximum enemies: 2"
-        );
+        Debug.Log("[DIFFICULTY] Maximum enemies: 2");
     }
 
-    // Kept for compatibility with existing
-    // references, but not used in this timeline.
     public void AllowThreeEnemies()
     {
         maxSimultaneousEnemies = 3;
-
-        Debug.Log(
-            "[DIFFICULTY] Maximum enemies: 3"
-        );
+        Debug.Log("[DIFFICULTY] Maximum enemies: 3");
     }
 }

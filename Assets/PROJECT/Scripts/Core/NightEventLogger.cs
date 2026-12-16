@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -12,9 +11,6 @@ public sealed class NightEventLogger : MonoBehaviour
     [Header("Victory Settings")]
     [SerializeField] private GameObject victoryText;
     [SerializeField] private string victoryEventId = "night_victory";
-
-    [Header("Difficulty Settings")]
-    [SerializeField] private string twoEnemiesEventId = "enemy_allow_2";
 
     [Header("Debug")]
     [SerializeField] private bool victoryTriggered = false;
@@ -34,7 +30,9 @@ public sealed class NightEventLogger : MonoBehaviour
     private void Start()
     {
         if (victoryText != null)
+        {
             victoryText.SetActive(false);
+        }
     }
 
     private void OnDisable()
@@ -47,37 +45,22 @@ public sealed class NightEventLogger : MonoBehaviour
 
     private void HandleEvent(string eventId)
     {
-        Debug.Log("[ESDEVENIMENT] " + eventId, this);
+        Debug.Log(
+            "[ESDEVENIMENT] " + eventId,
+            this
+        );
+
+        if (eventId != victoryEventId)
+            return;
 
         if (victoryTriggered)
             return;
 
-        // DIFFICULTY INCREASE AT 03:00
-        if (eventId == twoEnemiesEventId)
-        {
-            if (enemyDirector != null)
-            {
-                enemyDirector.AllowTwoEnemies();
-
-                Debug.Log(
-                    "[DIFFICULTY] Two enemies unlocked!"
-                );
-            }
-
+        if (enemyDirector != null &&
+            enemyDirector.JumpscareEnemy != null)
             return;
-        }
 
-        // VICTORY AT 06:00
-        if (eventId == victoryEventId)
-        {
-            if (enemyDirector != null &&
-                enemyDirector.JumpscareEnemy != null)
-            {
-                return;
-            }
-
-            TriggerVictory();
-        }
+        TriggerVictory();
     }
 
     private void TriggerVictory()

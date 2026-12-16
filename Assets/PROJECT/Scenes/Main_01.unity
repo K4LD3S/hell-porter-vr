@@ -1585,7 +1585,6 @@ MonoBehaviour:
   enemyDirector: {fileID: 207273329}
   victoryText: {fileID: 90608761}
   victoryEventId: night_victory
-  twoEnemiesEventId: enemy_allow_2
   victoryTriggered: 0
 --- !u!114 &289562180
 MonoBehaviour:
@@ -2692,28 +2691,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5942427368066112066, guid: ce862eaf9305be647a2fb58317dba723, type: 3}
---- !u!64 &602161452
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2853506713128746405}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5994933833467226668, guid: ce862eaf9305be647a2fb58317dba723, type: 3}
 --- !u!64 &644938542
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5610,7 +5587,6 @@ Transform:
   - {fileID: 134918542}
   - {fileID: 1003264704}
   - {fileID: 165147558}
-  - {fileID: 2012792512}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1340712405
@@ -10440,37 +10416,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1997325018}
   m_Mesh: {fileID: 2058933882}
---- !u!1 &2012792511
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2012792512}
-  m_Layer: 0
-  m_Name: CameraRoamingManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2012792512
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2012792511}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1294166691}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2056480383
 GameObject:
   m_ObjectHideFlags: 0
@@ -12555,7 +12500,6 @@ GameObject:
   - component: {fileID: 8399399664342781234}
   - component: {fileID: 4673293765659901516}
   - component: {fileID: 6590066972947405053}
-  - component: {fileID: 602161452}
   m_Layer: 0
   m_Name: FanCover
   m_TagString: Untagged
