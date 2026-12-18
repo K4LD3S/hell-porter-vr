@@ -1,5 +1,30 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8689249342336776170
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa151cd3f6ce426b80477bed3c55c26e, type: 3}
+  m_Name: PSXVignetteVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXVignetteVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  radius:
+    m_OverrideState: 1
+    m_Value: 0.65
+  softness:
+    m_OverrideState: 1
+    m_Value: 0.35
+  color:
+    m_OverrideState: 1
+    m_Value: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &-8249531823099074163
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -280,6 +305,68 @@ MonoBehaviour:
   tint:
     m_OverrideState: 1
     m_Value: 0
+--- !u!114 &-3120980633505414452
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 933dd2fd3f6e40bab5f4c6a0cfe65811, type: 3}
+  m_Name: PSXBleachVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXBleachVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  contrast:
+    m_OverrideState: 1
+    m_Value: 1.2
+  desaturation:
+    m_OverrideState: 1
+    m_Value: 0.8
+--- !u!114 &-3056469979115633921
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d63f1f3be8a14ed49bbf2719bc479194, type: 3}
+  m_Name: PSXCRTVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXCRTVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  scanlines:
+    m_OverrideState: 1
+    m_Value: 0.35
+  lineCount:
+    m_OverrideState: 1
+    m_Value: 240
+  curvature:
+    m_OverrideState: 1
+    m_Value: 0.08
+  phosphorMask:
+    m_OverrideState: 1
+    m_Value: 0.2
+  maskPitch:
+    m_OverrideState: 1
+    m_Value: 3
+  chromaticAberration:
+    m_OverrideState: 1
+    m_Value: 0
+  flicker:
+    m_OverrideState: 1
+    m_Value: 0
+  brightness:
+    m_OverrideState: 1
+    m_Value: 1
 --- !u!114 &-2247993818372374751
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -308,6 +395,89 @@ MonoBehaviour:
   saturation:
     m_OverrideState: 1
     m_Value: 0
+--- !u!114 &-1884442355432162614
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 118f4b0e83ee4347bcd117f138abefb7, type: 3}
+  m_Name: PSXScreenEffectsVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXScreenEffectsVolume
+  active: 1
+  mosaicIntensity:
+    m_OverrideState: 1
+    m_Value: 0
+  mosaicCellSize:
+    m_OverrideState: 1
+    m_Value: 12
+  mosaicShape:
+    m_OverrideState: 1
+    m_Value: 0
+  mosaicGap:
+    m_OverrideState: 1
+    m_Value: 0.08
+  mosaicBackground:
+    m_OverrideState: 1
+    m_Value: {r: 0, g: 0, b: 0, a: 1}
+  wobbleIntensity:
+    m_OverrideState: 1
+    m_Value: 0
+  wobbleSpeed:
+    m_OverrideState: 1
+    m_Value: 1.2
+  wobbleFrequency:
+    m_OverrideState: 1
+    m_Value: 18
+  damageIntensity:
+    m_OverrideState: 1
+    m_Value: 0
+  damageColor:
+    m_OverrideState: 1
+    m_Value: {r: 0.78, g: 0.025, b: 0.025, a: 1}
+  damageLoop:
+    m_OverrideState: 1
+    m_Value: 0
+  damagePulseSpeed:
+    m_OverrideState: 1
+    m_Value: 1.5
+  damageTexture:
+    m_OverrideState: 1
+    m_Value: {fileID: 0}
+  damageTextureBlend:
+    m_OverrideState: 1
+    m_Value: 1
+  damageTextureTiling:
+    m_OverrideState: 1
+    m_Value: 1
+  damagePixelSize:
+    m_OverrideState: 1
+    m_Value: 96
+--- !u!114 &-915283091172131290
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a124a6d367f406ead4821014a6db6e7, type: 3}
+  m_Name: PSXGrainVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXGrainVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  size:
+    m_OverrideState: 1
+    m_Value: 1
+  speed:
+    m_OverrideState: 1
+    m_Value: 12
 --- !u!114 &-755200411251671570
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -415,6 +585,16 @@ MonoBehaviour:
   - {fileID: 6182106242086936861}
   - {fileID: 2066746279736712700}
   - {fileID: 335106331380443676}
+  - {fileID: 8988641690533897757}
+  - {fileID: 7983981141967454223}
+  - {fileID: 1972720457712687860}
+  - {fileID: -915283091172131290}
+  - {fileID: -8689249342336776170}
+  - {fileID: -3120980633505414452}
+  - {fileID: -1884442355432162614}
+  - {fileID: -3056469979115633921}
+  - {fileID: 3023580862882366899}
+  - {fileID: 2023733170593352998}
 --- !u!114 &30175126037310615
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -535,6 +715,110 @@ MonoBehaviour:
   highlightsEnd:
     m_OverrideState: 1
     m_Value: 1
+--- !u!114 &1972720457712687860
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 749c4484fe3e4986a9159231366b56be, type: 3}
+  m_Name: PSXRGBSplitVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXRGBSplitVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  mode:
+    m_OverrideState: 1
+    m_Value: 0
+  offset:
+    m_OverrideState: 1
+    m_Value: 3
+  angle:
+    m_OverrideState: 1
+    m_Value: 0
+--- !u!114 &2023733170593352998
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a42a1568f6d45e2a6659890029182dc, type: 3}
+  m_Name: PSXFogVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXFogVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  fogColor:
+    m_OverrideState: 1
+    m_Value: {r: 0.55, g: 0.57, b: 0.55, a: 1}
+  startDistance:
+    m_OverrideState: 1
+    m_Value: 3
+  endDistance:
+    m_OverrideState: 1
+    m_Value: 30
+  heightInfluence:
+    m_OverrideState: 1
+    m_Value: 0
+  fogHeight:
+    m_OverrideState: 1
+    m_Value: 3
+  heightFalloff:
+    m_OverrideState: 1
+    m_Value: 4
+  dither:
+    m_OverrideState: 1
+    m_Value: 0
+  skyFog:
+    m_OverrideState: 1
+    m_Value: 1
+  horizonMatch:
+    m_OverrideState: 1
+    m_Value: 1
+  depthPreview:
+    m_OverrideState: 1
+    m_Value: 0
+  exponentialBlend:
+    m_OverrideState: 1
+    m_Value: 0
+  exponentialDensity:
+    m_OverrideState: 1
+    m_Value: 3
+  groundDensity:
+    m_OverrideState: 1
+    m_Value: 0
+  groundTop:
+    m_OverrideState: 1
+    m_Value: 1.5
+  groundThickness:
+    m_OverrideState: 1
+    m_Value: 2
+  groundColor:
+    m_OverrideState: 1
+    m_Value: {r: 0.55, g: 0.6, b: 0.57, a: 1}
+  noiseStrength:
+    m_OverrideState: 1
+    m_Value: 0
+  noiseScale:
+    m_OverrideState: 1
+    m_Value: 0.35
+  noiseSpeed:
+    m_OverrideState: 1
+    m_Value: 0.2
+  localInfluence:
+    m_OverrideState: 1
+    m_Value: 1
+  advancedDistance:
+    m_OverrideState: 1
+    m_Value: 80
 --- !u!114 &2066746279736712700
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -658,6 +942,31 @@ MonoBehaviour:
   chromaticAbberationIntensity:
     m_OverrideState: 1
     m_Value: 0.5
+--- !u!114 &3023580862882366899
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de17740dd9904e0f876a8037da64cbd7, type: 3}
+  m_Name: PSXBloomVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXBloomVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  threshold:
+    m_OverrideState: 1
+    m_Value: 1
+  radius:
+    m_OverrideState: 1
+    m_Value: 4
+  quality:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &3155129678617356881
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -776,6 +1085,58 @@ MonoBehaviour:
   dirtIntensity:
     m_OverrideState: 1
     m_Value: 0
+--- !u!114 &7983981141967454223
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d26a7124a104a06892a390daa28d8d9, type: 3}
+  m_Name: PSXVHSVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXVHSVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  horizontalJitter:
+    m_OverrideState: 1
+    m_Value: 0.25
+  tracking:
+    m_OverrideState: 1
+    m_Value: 0.2
+  trackingSpeed:
+    m_OverrideState: 1
+    m_Value: 0.35
+  trackingWidth:
+    m_OverrideState: 1
+    m_Value: 0.08
+  chromaBleed:
+    m_OverrideState: 1
+    m_Value: 0.35
+  chromaOffset:
+    m_OverrideState: 1
+    m_Value: 3
+  desaturation:
+    m_OverrideState: 1
+    m_Value: 0.15
+  tapeNoise:
+    m_OverrideState: 1
+    m_Value: 0.2
+  dropouts:
+    m_OverrideState: 1
+    m_Value: 0.08
+  glitch:
+    m_OverrideState: 1
+    m_Value: 0.05
+  signalFlicker:
+    m_OverrideState: 1
+    m_Value: 0.05
+  speed:
+    m_OverrideState: 1
+    m_Value: 1
 --- !u!114 &8006040987285637343
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -796,3 +1157,53 @@ MonoBehaviour:
   contribution:
     m_OverrideState: 1
     m_Value: 0
+--- !u!114 &8988641690533897757
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbc299b7e04d4a798a6dd8a5d6e88bcd, type: 3}
+  m_Name: PSXRetroVolume
+  m_EditorClassIdentifier: Assembly-CSharp::EB.PSXFramework.PSXRetroVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  pixelMode:
+    m_OverrideState: 1
+    m_Value: 0
+  pixelScale:
+    m_OverrideState: 1
+    m_Value: 0
+  pixelScalePrecision:
+    m_OverrideState: 1
+    m_Value: 0
+  verticalPixels:
+    m_OverrideState: 1
+    m_Value: 240
+  pixelation:
+    m_OverrideState: 1
+    m_Value: 1
+  colorBits:
+    m_OverrideState: 1
+    m_Value: 5
+  colorBitsPrecision:
+    m_OverrideState: 1
+    m_Value: 5
+  quantization:
+    m_OverrideState: 1
+    m_Value: 1
+  dithering:
+    m_OverrideState: 1
+    m_Value: 0.65
+  ditherPattern:
+    m_OverrideState: 1
+    m_Value: 0
+  ditherScale:
+    m_OverrideState: 1
+    m_Value: 1
+  precisionSchema: 1
